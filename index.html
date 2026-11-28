@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Page metadata and external stylesheet link -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SkillSwap — Student Skill Exchange and Peer Tutoring Marketplace connecting campus learners and student mentors.">
+  <meta name="keywords" content="Student Skill Exchange, Peer Tutoring, Campus Marketplace, Study Groups">
+  <title>SkillSwap | Student Skill Exchange &amp; Peer Tutoring Marketplace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Keyboard accessibility skip link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Site Header and Primary Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="SkillSwap Home">
+        <svg class="brand-logo" width="38" height="38" viewBox="0 0 40 40" role="img" aria-labelledby="logo-title">
+          <title id="logo-title">SkillSwap Logo</title>
+          <rect width="40" height="40" rx="10" fill="#2563eb"></rect>
+          <path d="M11 16h14l-3.5-3.5M29 24H15l3.5 3.5" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+        </svg>
+        <span class="brand-text">Skill<strong>Swap</strong></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#peers">Find Peers</a></li>
+          <li><a href="#matching">Matches</a></li>
+          <li><a href="#schedule">Schedule</a></li>
+          <li><a href="#profile">My Profile</a></li>
+          <li><a href="#ratings">Ratings</a></li>
+          <li><a href="#admin">Admin</a></li>
+        </ul>
+      </nav>
+
+      <!-- Notifications Dropdown and Quick Action -->
+      <div class="header-actions">
+        <details class="notif-menu">
+          <summary class="notif-trigger" aria-label="Notifications, 3 unread">
+            <span class="notif-icon" aria-hidden="true">&#128276;</span>
+            <span class="notif-badge">3</span>
+          </summary>
+          <div class="notif-panel" role="region" aria-label="Recent Notifications">
+            <p class="notif-title">Notifications</p>
+            <ul class="notif-list">
+              <li>
+                <strong>Aarav Sharma</strong> accepted your <em>HTML &amp; CSS</em> swap.
+                <time datetime="2026-11-28T10:00">2h ago</time>
+              </li>
+              <li>
+                <strong>Meera Nair</strong> requested a <em>Calculus</em> session.
+                <time datetime="2026-11-28T08:30">4h ago</time>
+              </li>
+              <li>
+                You received a <strong>5-star rating</strong> from <em>Rohan Verma</em>.
+                <time datetime="2026-11-27T18:00">Yesterday</time>
+              </li>
+            </ul>
+            <a href="#schedule" class="notif-link">View all sessions &rarr;</a>
+          </div>
+        </details>
+        <a href="#profile" class="btn btn-primary btn-sm">List a Skill</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Banner with Search Bar and Exchange Diagram -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="pill-badge">Campus Peer-to-Peer Learning Platform</span>
+          <h1 id="hero-heading">Teach What You Know. <mark>Learn What You Need.</mark></h1>
+          <p class="hero-lead">
+            <strong>SkillSwap</strong> connects students who can mentor a subject with peers eager to learn it.
+            Exchange <abbr title="HyperText Markup Language">HTML</abbr>, Math, Design, and Languages in a structured campus marketplace.
+          </p>
+
+          <!-- Skill Search Input with Autocomplete Suggestions -->
+          <form class="hero-search" action="#peers" method="get" role="search" aria-label="Search skills">
+            <label for="skill-search" class="sr-only">Search skills or subjects</label>
+            <input type="search" id="skill-search" name="q" list="skill-suggestions" placeholder="Try Python, UI Design, Calculus, German..." autocomplete="off">
+            <datalist id="skill-suggestions">
+              <option value="HTML5 &amp; CSS3 Web Design"></option>
+              <option value="JavaScript Fundamentals"></option>
+              <option value="Engineering Calculus"></option>
+              <option value="UI/UX Wireframing (Figma)"></option>
+              <option value="Python Programming"></option>
+              <option value="Spoken German A1"></option>
+            </datalist>
+            <button type="submit" class="btn btn-primary">Explore</button>
+          </form>
+
+          <div class="hero-cta">
+            <a href="#peers" class="btn btn-outline">Browse Tutors</a>
+            <a href="#request-modal" class="btn btn-secondary">Request a Session</a>
+          </div>
+
+          <!-- Key Platform Metrics -->
+          <dl class="hero-stats">
+            <div>
+              <dt>Active Students</dt>
+              <dd>420+</dd>
+            </div>
+            <div>
+              <dt>Skills Listed</dt>
+              <dd>85</dd>
+            </div>
+            <div>
+              <dt>Avg. Peer Rating</dt>
+              <dd>4.8 / 5</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Visual Skill-Exchange Flow Illustration -->
+        <figure class="hero-visual">
+          <svg viewBox="0 0 420 320" class="hero-svg" role="img" aria-labelledby="diagram-title diagram-desc">
+            <title id="diagram-title">Student Skill Exchange Flow Diagram</title>
+            <desc id="diagram-desc">Diagram showing Aarav Sharma teaching HTML and CSS while Meera Nair teaches Calculus.</desc>
+            <defs>
+              <linearGradient id="cardGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#eff6ff"></stop>
+                <stop offset="100%" stop-color="#dbeafe"></stop>
+              </linearGradient>
+            </defs>
+            <rect x="10" y="10" width="400" height="300" rx="20" fill="url(#cardGrad)" stroke="#bfdbfe" stroke-width="2"></rect>
+
+            <!-- Student A Card -->
+            <rect x="35" y="45" width="140" height="110" rx="14" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"></rect>
+            <circle cx="105" cy="82" r="20" fill="#2563eb"></circle>
+            <text x="105" y="88" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">AS</text>
+            <text x="105" y="120" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">Aarav Sharma</text>
+            <text x="105" y="138" text-anchor="middle" fill="#2563eb" font-size="10">Teaches: HTML &amp; CSS</text>
+
+            <!-- Student B Card -->
+            <rect x="245" y="165" width="140" height="110" rx="14" fill="#ffffff" stroke="#86efac" stroke-width="1.5"></rect>
+            <circle cx="315" cy="202" r="20" fill="#059669"></circle>
+            <text x="315" y="208" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">MN</text>
+            <text x="315" y="240" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">Meera Nair</text>
+            <text x="315" y="258" text-anchor="middle" fill="#059669" font-size="10">Teaches: Calculus</text>
+
+            <!-- Exchange Arrows -->
+            <path d="M185 88 C255 88, 285 110, 305 155" fill="none" stroke="#2563eb" stroke-width="3" stroke-dasharray="6 4"></path>
+            <polygon points="308,160 298,150 310,147" fill="#2563eb"></polygon>
+            <path d="M235 225 C165 225, 130 205, 112 165" fill="none" stroke="#059669" stroke-width="3" stroke-dasharray="6 4"></path>
+            <polygon points="109,159 119,169 107,172" fill="#059669"></polygon>
+
+            <!-- Match Percentage Badge -->
+            <rect x="150" y="136" width="120" height="36" rx="18" fill="#0f172a"></rect>
+            <text x="210" y="159" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">96% Match &#9733;</text>
+          </svg>
+          <figcaption>Two-way peer exchange: trade skills directly with zero tutoring fees.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Peer Directory with Category Filter Tabs -->
+    <section class="section" id="peers" aria-labelledby="peers-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="peers-heading">Skill Listing &amp; Peer Directory</h2>
+          <p>Browse verified student mentors and filter profiles by subject category.</p>
+        </div>
+
+        <!-- Radio-based Category Filter Controls -->
+        <div class="filter-wrapper">
+          <input type="radio" name="skill-filter" id="filter-all" class="filter-radio" checked>
+          <label for="filter-all" class="filter-tab">All Skills</label>
+
+          <input type="radio" name="skill-filter" id="filter-coding" class="filter-radio">
+          <label for="filter-coding" class="filter-tab">Coding &amp; Web</label>
+
+          <input type="radio" name="skill-filter" id="filter-math" class="filter-radio">
+          <label for="filter-math" class="filter-tab">Math &amp; Science</label>
+
+          <input type="radio" name="skill-filter" id="filter-design" class="filter-radio">
+          <label for="filter-design" class="filter-tab">UI/UX &amp; Design</label>
+
+          <input type="radio" name="skill-filter" id="filter-language" class="filter-radio">
+          <label for="filter-language" class="filter-tab">Languages</label>
+
+          <!-- Student Profile Cards Grid -->
+          <div class="peer-grid">
+            <article class="peer-card" data-category="coding">
+              <div class="peer-top">
+                <div class="avatar avatar-blue" aria-hidden="true">AS</div>
+                <div>
+                  <h3>Aarav Sharma</h3>
+                  <p class="peer-meta">B.Tech CSE &bull; 3rd Year</p>
+                </div>
+                <span class="rating-pill" aria-label="Rated 4.9 out of 5">&#9733; 4.9</span>
+              </div>
+              <ul class="skill-tags">
+                <li class="tag-teach"><strong>Teaches:</strong> HTML5, CSS3, JS</li>
+                <li class="tag-learn"><strong>Wants:</strong> Calculus II</li>
+              </ul>
+              <p class="peer-bio">Helps beginners structure semantic pages, responsive layouts, and JavaScript basics.</p>
+              <div class="peer-footer">
+                <span class="availability">Mon &amp; Wed &bull; 5:00 PM</span>
+                <a href="#request-modal" class="btn btn-primary btn-sm">Request Session</a>
+              </div>
+            </article>
+
+            <article class="peer-card" data-category="math">
+              <div class="peer-top">
+                <div class="avatar avatar-green" aria-hidden="true">MN</div>
+                <div>
+                  <h3>Meera Nair</h3>
+                  <p class="peer-meta">B.Sc Mathematics &bull; 2nd Year</p>
+                </div>
+                <span class="rating-pill" aria-label="Rated 4.8 out of 5">&#9733; 4.8</span>
+              </div>
+              <ul class="skill-tags">
+                <li class="tag-teach"><strong>Teaches:</strong> Calculus, Linear Algebra</li>
+                <li class="tag-learn"><strong>Wants:</strong> HTML &amp; CSS</li>
+              </ul>
+              <p class="peer-bio">Step-by-step problem solving for derivatives, matrices, and exam practice drills.</p>
+              <div class="peer-footer">
+                <span class="availability">Tue &amp; Thu &bull; 4:00 PM</span>
+                <a href="#request-modal" class="btn btn-primary btn-sm">Request Session</a>
+              </div>
+            </article>
+
+            <article class="peer-card" data-category="design">
+              <div class="peer-top">
+                <div class="avatar avatar-purple" aria-hidden="true">RV</div>
+                <div>
+                  <h3>Rohan Verma</h3>
+                  <p class="peer-meta">B.Des UI/UX &bull; 3rd Year</p>
+                </div>
+                <span class="rating-pill" aria-label="Rated 4.7 out of 5">&#9733; 4.7</span>
+              </div>
+              <ul class="skill-tags">
+                <li class="tag-teach"><strong>Teaches:</strong> Figma, Color Theory</li>
+                <li class="tag-learn"><strong>Wants:</strong> JavaScript Basics</li>
+              </ul>
+              <p class="peer-bio">Teaches wireframing, accessible color palettes, typography pairings, and layout systems.</p>
+              <div class="peer-footer">
+                <span class="availability">Fri &amp; Sat &bull; 3:00 PM</span>
+                <a href="#request-modal" class="btn btn-primary btn-sm">Request Session</a>
+              </div>
+            </article>
+
+            <article class="peer-card" data-category="language">
+              <div class="peer-top">
+                <div class="avatar avatar-amber" aria-hidden="true">PK</div>
+                <div>
+                  <h3>Priya Kulkarni</h3>
+                  <p class="peer-meta">B.A. Linguistics &bull; 4th Year</p>
+                </div>
+                <span class="rating-pill" aria-label="Rated 5.0 out of 5">&#9733; 5.0</span>
+              </div>
+              <ul class="skill-tags">
+                <li class="tag-teach"><strong>Teaches:</strong> German A1, Technical Writing</li>
+                <li class="tag-learn"><strong>Wants:</strong> UI Wireframing</li>
+              </ul>
+              <p class="peer-bio">Conversational practice sessions, pronunciation drills, and presentation writing support.</p>
+              <div class="peer-footer">
+                <span class="availability">Sat &amp; Sun &bull; 11:00 AM</span>
+                <a href="#request-modal" class="btn btn-primary btn-sm">Request Session</a>
+              </div>
+            </article>
+
+            <article class="peer-card" data-category="coding">
+              <div class="peer-top">
+                <div class="avatar avatar-teal" aria-hidden="true">KM</div>
+                <div>
+                  <h3>Kabir Mehta</h3>
+                  <p class="peer-meta">B.Tech IT &bull; 3rd Year</p>
+                </div>
+                <span class="rating-pill" aria-label="Rated 4.6 out of 5">&#9733; 4.6</span>
+              </div>
+              <ul class="skill-tags">
+                <li class="tag-teach"><strong>Teaches:</strong> Python, C Basics</li>
+                <li class="tag-learn"><strong>Wants:</strong> Public Speaking</li>
+              </ul>
+              <p class="peer-bio">Breaks down variables, functions, arrays, and core programming logic for lab prep.</p>
+              <div class="peer-footer">
+                <span class="availability">Mon &amp; Fri &bull; 6:30 PM</span>
+                <a href="#request-modal" class="btn btn-primary btn-sm">Request Session</a>
+              </div>
+            </article>
+
+            <article class="peer-card" data-category="math">
+              <div class="peer-top">
+                <div class="avatar avatar-rose" aria-hidden="true">SA</div>
+                <div>
+                  <h3>Sana Ahmed</h3>
+                  <p class="peer-meta">B.Tech ECE &bull; 2nd Year</p>
+                </div>
+                <span class="rating-pill" aria-label="Rated 4.8 out of 5">&#9733; 4.8</span>
+              </div>
+              <ul class="skill-tags">
+                <li class="tag-teach"><strong>Teaches:</strong> Digital Logic, Physics</li>
+                <li class="tag-learn"><strong>Wants:</strong> Python Programming</li>
+              </ul>
+              <p class="peer-bio">Covers Boolean algebra, K-maps, circuit simplification, and physics derivations.</p>
+              <div class="peer-footer">
+                <span class="availability">Wed &amp; Sun &bull; 4:30 PM</span>
+                <a href="#request-modal" class="btn btn-primary btn-sm">Request Session</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Peer Matching Recommendations and Campus Study Hub -->
+    <section class="section section-alt" id="matching" aria-labelledby="matching-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="matching-heading">Smart Peer Matching &amp; Study Hubs</h2>
+          <p>Mutual skill pairs matched by complementary subjects and overlapping free slots.</p>
+        </div>
+
+        <div class="match-layout">
+          <!-- Recommended Mutual Matches -->
+          <div class="match-cards">
+            <article class="match-box">
+              <span class="match-score">96% Mutual Match</span>
+              <h3>Aarav Sharma &harr; Meera Nair</h3>
+              <p><strong>Exchange:</strong> Aarav teaches <em>HTML5 &amp; CSS3</em> &bull; Meera teaches <em>Calculus</em>.</p>
+              <p class="match-slot">Common Free Slot: <strong>Wednesday, 5:00 PM &ndash; 6:00 PM</strong></p>
+              <a href="#request-modal" class="btn btn-primary btn-sm">Arrange Swap</a>
+            </article>
+
+            <article class="match-box">
+              <span class="match-score">91% Mutual Match</span>
+              <h3>Rohan Verma &harr; Priya Kulkarni</h3>
+              <p><strong>Exchange:</strong> Rohan teaches <em>UI Wireframing</em> &bull; Priya teaches <em>Technical Writing</em>.</p>
+              <p class="match-slot">Common Free Slot: <strong>Saturday, 11:30 AM &ndash; 12:30 PM</strong></p>
+              <a href="#request-modal" class="btn btn-primary btn-sm">Arrange Swap</a>
+            </article>
+          </div>
+
+          <!-- Workflow Steps and Embedded Campus Rooms Directory -->
+          <div class="side-column">
+            <aside class="steps-card" aria-label="How SkillSwap works">
+              <h3>How Skill Exchange Works</h3>
+              <ol class="steps-list">
+                <li><strong>Create Profile:</strong> List one skill you teach and one you want to learn.</li>
+                <li><strong>Find Matches:</strong> Filter peers by category and overlapping availability.</li>
+                <li><strong>Book Session:</strong> Send a session request and agree on a study hub.</li>
+                <li><strong>Rate &amp; Grow:</strong> Complete the swap and leave a verified rating.</li>
+              </ol>
+            </aside>
+
+            <article class="hub-card">
+              <h3>Campus Study Hub Directory</h3>
+              <p><small>Approved quiet rooms available for in-person peer sessions:</small></p>
+              <iframe
+                title="Campus Study Hub Rooms"
+                class="hub-iframe"
+                srcdoc="<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><style>body{font-family:system-ui,sans-serif;margin:0;padding:14px;background:#f8fafc;color:#0f172a;font-size:13px;}h4{margin:0 0 8px;color:#1d4ed8;}ul{margin:0;padding-left:18px;line-height:1.7;}li strong{color:#0f172a;}</style></head><body><h4>Approved Campus Tutoring Rooms</h4><ul><li><strong>Central Library — Room 204:</strong> Whiteboard + Wi-Fi (9 AM – 8 PM)</li><li><strong>Block 34 — Innovation Lab:</strong> Power outlets for coding swaps (10 AM – 6 PM)</li><li><strong>Student Lounge — Quiet Pod B:</strong> Language &amp; discussion practice (8 AM – 9 PM)</li></ul></body></html>">
+              </iframe>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weekly Tutoring Schedule Table -->
+    <section class="section" id="schedule" aria-labelledby="schedule-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="schedule-heading">Weekly Availability &amp; Tutoring Schedule</h2>
+          <p>Track confirmed, pending, and completed peer tutoring sessions for the week.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>Upcoming Peer Tutoring Sessions &mdash; Week of Nov 30, 2026</caption>
+            <thead>
+              <tr>
+                <th scope="col">Day &amp; Time</th>
+                <th scope="col">Mentor</th>
+                <th scope="col">Learner</th>
+                <th scope="col">Subject / Skill</th>
+                <th scope="col">Location / Mode</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><time datetime="2026-11-30T17:00">Mon, 5:00 PM</time></td>
+                <td>Aarav Sharma</td>
+                <td>Meera Nair</td>
+                <td>HTML5 Forms &amp; CSS Grid</td>
+                <td>Library Room 204</td>
+                <td><span class="status status-confirmed">Confirmed</span></td>
+              </tr>
+              <tr>
+                <td><time datetime="2026-12-01T16:00">Tue, 4:00 PM</time></td>
+                <td>Meera Nair</td>
+                <td>Aarav Sharma</td>
+                <td>Multivariable Calculus</td>
+                <td>Online Meet</td>
+                <td><span class="status status-confirmed">Confirmed</span></td>
+              </tr>
+              <tr>
+                <td><time datetime="2026-12-03T15:00">Thu, 3:00 PM</time></td>
+                <td>Rohan Verma</td>
+                <td>Priya Kulkarni</td>
+                <td>Figma Wireframing Basics</td>
+                <td>Block 34 Lab</td>
+                <td><span class="status status-pending">Pending</span></td>
+              </tr>
+              <tr>
+                <td><time datetime="2026-12-05T11:00">Sat, 11:00 AM</time></td>
+                <td>Priya Kulkarni</td>
+                <td>Kabir Mehta</td>
+                <td>Technical Presentation Skills</td>
+                <td>Quiet Pod B</td>
+                <td><span class="status status-completed">Completed</span></td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="6">Total Scheduled Hours This Week: <strong>6.0 Hours</strong> &bull; Zero-Cost Peer Exchanges</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Student Profile Registration & Skill Listing Form -->
+    <section class="section section-alt" id="profile" aria-labelledby="profile-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="profile-heading">Create Student Profile &amp; List Skills</h2>
+          <p>Register your skills, learning goals, and weekly free slots to get matched with peers.</p>
+        </div>
+
+        <form class="form-card" action="#profile-saved" method="get">
+          <fieldset>
+            <legend>Student Details</legend>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="full-name">Full Name <span aria-hidden="true">*</span></label>
+                <input type="text" id="full-name" name="fullName" placeholder="e.g., Ananya Singh" minlength="3" maxlength="50" required>
+              </div>
+              <div class="form-group">
+                <label for="student-email">Campus Email <span aria-hidden="true">*</span></label>
+                <input type="email" id="student-email" name="email" placeholder="ananya@campus.edu" required>
+              </div>
+              <div class="form-group">
+                <label for="reg-no">Registration Number <span aria-hidden="true">*</span></label>
+                <input type="text" id="reg-no" name="regNo" placeholder="e.g., 12405678" minlength="6" maxlength="12" required>
+              </div>
+              <div class="form-group">
+                <label for="year-select">Year of Study</label>
+                <select id="year-select" name="studyYear" required>
+                  <option value="">-- Select Year --</option>
+                  <option value="1">1st Year</option>
+                  <option value="2">2nd Year</option>
+                  <option value="3">3rd Year</option>
+                  <option value="4">4th Year</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Skills &amp; Availability</legend>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="skill-teach">Skill You Can Teach <span aria-hidden="true">*</span></label>
+                <input type="text" id="skill-teach" name="teachSkill" placeholder="e.g., CSS Flexbox &amp; Grid" required>
+              </div>
+              <div class="form-group">
+                <label for="skill-learn">Subject You Want to Learn <span aria-hidden="true">*</span></label>
+                <input type="text" id="skill-learn" name="learnSkill" placeholder="e.g., Linear Algebra" required>
+              </div>
+              <div class="form-group">
+                <label for="category-select">Primary Skill Category</label>
+                <select id="category-select" name="category" required>
+                  <optgroup label="Technical">
+                    <option value="coding">Coding &amp; Web</option>
+                    <option value="math">Math &amp; Science</option>
+                  </optgroup>
+                  <optgroup label="Creative &amp; Communication">
+                    <option value="design">UI/UX &amp; Design</option>
+                    <option value="language">Languages &amp; Writing</option>
+                  </optgroup>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="weekly-hours">Available Hours / Week (1&ndash;10)</label>
+                <input type="number" id="weekly-hours" name="hours" min="1" max="10" value="3" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <span class="field-label">Preferred Days:</span>
+              <div class="checkbox-row">
+                <label><input type="checkbox" name="days" value="Mon" checked> Mon</label>
+                <label><input type="checkbox" name="days" value="Wed" checked> Wed</label>
+                <label><input type="checkbox" name="days" value="Fri"> Fri</label>
+                <label><input type="checkbox" name="days" value="Sat"> Sat</label>
+                <label><input type="checkbox" name="days" value="Sun"> Sun</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="student-bio">Short Bio &amp; Teaching Style</label>
+              <textarea id="student-bio" name="bio" rows="3" placeholder="Mention topics you cover and whether you prefer online or library sessions..."></textarea>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="reset" class="btn btn-outline">Reset</button>
+            <button type="submit" class="btn btn-primary">Save Profile &amp; Publish Skill</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Peer Ratings Form and Recent Reviews -->
+    <section class="section" id="ratings" aria-labelledby="ratings-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="ratings-heading">Peer Ratings &amp; Reviews</h2>
+          <p>Share feedback on completed tutoring sessions to help students pick reliable mentors.</p>
+        </div>
+
+        <div class="ratings-layout">
+          <form class="form-card" action="#review-saved" method="get">
+            <h3>Submit a Session Rating</h3>
+            <div class="form-group">
+              <label for="tutor-select">Select Peer Tutor</label>
+              <select id="tutor-select" name="tutor" required>
+                <option value="Aarav Sharma">Aarav Sharma (HTML5 &amp; CSS3)</option>
+                <option value="Meera Nair">Meera Nair (Calculus)</option>
+                <option value="Rohan Verma">Rohan Verma (Figma UI/UX)</option>
+                <option value="Priya Kulkarni">Priya Kulkarni (German A1)</option>
+              </select>
+            </div>
+
+            <!-- Interactive 5-Star Radio Selector -->
+            <div class="form-group">
+              <span class="field-label">Your Rating:</span>
+              <div class="star-picker" role="radiogroup" aria-label="Star rating">
+                <input type="radio" id="star5" name="rating" value="5" required>
+                <label for="star5" title="5 stars">&#9733;</label>
+                <input type="radio" id="star4" name="rating" value="4">
+                <label for="star4" title="4 stars">&#9733;</label>
+                <input type="radio" id="star3" name="rating" value="3">
+                <label for="star3" title="3 stars">&#9733;</label>
+                <input type="radio" id="star2" name="rating" value="2">
+                <label for="star2" title="2 stars">&#9733;</label>
+                <input type="radio" id="star1" name="rating" value="1">
+                <label for="star1" title="1 star">&#9733;</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="review-comment">Feedback</label>
+              <textarea id="review-comment" name="comment" rows="3" placeholder="Share what helped you most in the session..." required minlength="8"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Post Review</button>
+          </form>
+
+          <div class="review-list">
+            <article class="review-card">
+              <div class="review-top">
+                <strong>Meera Nair</strong>
+                <span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              </div>
+              <p>&ldquo;Aarav explained CSS Grid and Flexbox in one hour better than any tutorial I watched. Super patient!&rdquo;</p>
+              <small>Session: HTML5 &amp; CSS3 &bull; Nov 24, 2026</small>
+            </article>
+
+            <article class="review-card">
+              <div class="review-top">
+                <strong>Kabir Mehta</strong>
+                <span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              </div>
+              <p>&ldquo;Priya helped me structure my project presentation slides and practice clear technical answers.&rdquo;</p>
+              <small>Session: Technical Writing &bull; Nov 22, 2026</small>
+            </article>
+
+            <article class="review-card">
+              <div class="review-top">
+                <strong>Sana Ahmed</strong>
+                <span class="stars" aria-label="4 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+              </div>
+              <p>&ldquo;Clear explanations for Python functions and arrays with simple lab examples.&rdquo;</p>
+              <small>Session: Python Basics &bull; Nov 20, 2026</small>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Dashboard Overview & Approval Queue -->
+    <section class="section section-alt" id="admin" aria-labelledby="admin-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="admin-heading">Admin Dashboard</h2>
+          <p>Monitor student registrations, verified skill listings, session completion, and pending approvals.</p>
+        </div>
+
+        <!-- Summary KPI Cards -->
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <span class="kpi-label">Registered Students</span>
+            <strong class="kpi-value">428</strong>
+            <small>+18 this week</small>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Verified Skill Listings</span>
+            <strong class="kpi-value">85</strong>
+            <small>4 pending approval</small>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Sessions Completed</span>
+            <strong class="kpi-value">312</strong>
+            <small>94% completion rate</small>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Reported Issues</span>
+            <strong class="kpi-value">1</strong>
+            <small>Under review</small>
+          </article>
+        </div>
+
+        <!-- Skill Verification Queue Table -->
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>Admin Moderation &amp; Skill Approval Queue</caption>
+            <thead>
+              <tr>
+                <th scope="col">Listing ID</th>
+                <th scope="col">Student</th>
+                <th scope="col">Proposed Skill</th>
+                <th scope="col">Department</th>
+                <th scope="col">Verification Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>SK-104</code></td>
+                <td>Aarav Sharma</td>
+                <td>HTML5 &amp; Responsive CSS</td>
+                <td>CSE</td>
+                <td><span class="status status-confirmed">Approved</span></td>
+              </tr>
+              <tr>
+                <td><code>SK-105</code></td>
+                <td>Meera Nair</td>
+                <td>Engineering Calculus</td>
+                <td>Mathematics</td>
+                <td><span class="status status-confirmed">Approved</span></td>
+              </tr>
+              <tr>
+                <td><code>SK-106</code></td>
+                <td>Dev Patel</td>
+                <td>SQL Basics &amp; ER Diagrams</td>
+                <td>IT</td>
+                <td><span class="status status-pending">Pending Review</span></td>
+              </tr>
+              <tr>
+                <td><code>SK-107</code></td>
+                <td>Riya Bose</td>
+                <td>Blender 3D Intro</td>
+                <td>Design</td>
+                <td><span class="status status-pending">Pending Review</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Session Request Modal -->
+  <div id="request-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">Request a Tutoring Session</h3>
+        <a href="#peers" class="modal-close" aria-label="Close modal">&times;</a>
+      </div>
+      <form action="#request-sent" method="get">
+        <div class="form-group">
+          <label for="req-mentor">Select Peer Mentor</label>
+          <select id="req-mentor" name="mentor" required>
+            <option value="Aarav Sharma">Aarav Sharma &mdash; HTML5 &amp; CSS3</option>
+            <option value="Meera Nair">Meera Nair &mdash; Calculus</option>
+            <option value="Rohan Verma">Rohan Verma &mdash; Figma UI/UX</option>
+            <option value="Priya Kulkarni">Priya Kulkarni &mdash; German A1</option>
+            <option value="Kabir Mehta">Kabir Mehta &mdash; Python Basics</option>
+          </select>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="req-date">Preferred Date</label>
+            <input type="date" id="req-date" name="sessionDate" required>
+          </div>
+          <div class="form-group">
+            <label for="req-time">Preferred Time</label>
+            <input type="time" id="req-time" name="sessionTime" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="req-offer">Skill You Offer in Exchange</label>
+          <input type="text" id="req-offer" name="exchangeSkill" placeholder="e.g., Basic Calculus or Notes" required>
+        </div>
+        <div class="form-actions">
+          <a href="#peers" class="btn btn-outline">Cancel</a>
+          <button type="submit" class="btn btn-primary">Send Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Form Submission Confirmation Dialogs -->
+  <div id="request-sent" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="sent-title">
+    <div class="modal-box modal-confirm">
+      <span class="confirm-icon" aria-hidden="true">&#10004;</span>
+      <h3 id="sent-title">Session Request Sent!</h3>
+      <p>Your peer mentor has been notified and will confirm the slot shortly.</p>
+      <a href="#schedule" class="btn btn-primary">View Schedule</a>
+    </div>
+  </div>
+
+  <div id="profile-saved" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="profile-saved-title">
+    <div class="modal-box modal-confirm">
+      <span class="confirm-icon" aria-hidden="true">&#10004;</span>
+      <h3 id="profile-saved-title">Student Profile Published!</h3>
+      <p>Your skills and availability have been submitted for peer matching.</p>
+      <a href="#peers" class="btn btn-primary">Browse Peers</a>
+    </div>
+  </div>
+
+  <div id="review-saved" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="review-saved-title">
+    <div class="modal-box modal-confirm">
+      <span class="confirm-icon" aria-hidden="true">&#9733;</span>
+      <h3 id="review-saved-title">Rating Submitted!</h3>
+      <p>Thank you for supporting the campus peer-learning community.</p>
+      <a href="#ratings" class="btn btn-primary">Back to Ratings</a>
+    </div>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>SkillSwap</strong> &mdash; Student Skill Exchange &amp; Peer Tutoring Marketplace
+        <p><small>Empowering structured peer-to-peer learning across campus.</small></p>
+      </div>
+      <div class="footer-links">
+        <a href="#top">Back to Top &uarr;</a>
+        <a href="mailto:support@skillswap-campus.edu">Contact Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- External JavaScript File -->
+  <script src="script.js"></script>
+</body>
+</html>
